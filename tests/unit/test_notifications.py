@@ -123,3 +123,27 @@ def test_email_connection_is_closed(failing_step):
     smtp.assert_called_once_with("smtp.example.com", 587, timeout=10)
     if failing_step is None:
         server.send_message.assert_called_once()
+
+
+@pytest.mark.parametrize("severity", ["critical", "WARNING", ""])
+def test_custom_alert_rejects_invalid_severity(tmp_path, severity):
+    notifier = _file_notifier(tmp_path)
+
+    with pytest.raises(ValueError):
+        notifier.send_custom_alert("Subject", "Message", severity=severity)
+
+    assert notifier.notification_history == []
+    assert not list(tmp_path.glob("notifications_*.log"))
+
+
+@pytest.mark.parametrize("severity", ["info", "warning", "error"])
+def test_custom_alert_accepts_valid_severity(tmp_path, severity):
+    notifier = _file_notifier(tmp_path)
+    assert notifier.send_custom_alert("Subject", "Message", severity=severity) == {"file": True}
+    assert notifier.notification_history[-1]["severity"] == severity
+
+
+def test_custom_alert_defaults_to_info(tmp_path):
+    notifier = _file_notifier(tmp_path)
+    assert notifier.send_custom_alert("Subject", "Message") == {"file": True}
+    assert notifier.notification_history[-1]["severity"] == "info"
