@@ -187,7 +187,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
-- Reject unsupported severity values in `NotificationService.send_custom_alert` with a clear `ValueError`.
+- Reject unsupported severity values in `NotificationService.send_custom_alert` with a clear `ValueError` (#536).
 - `Config.from_file` raises a clear `ValueError` when the file does not hold a mapping of settings,
   instead of a `TypeError` about `**`. Empty YAML and JSON `null` both load default settings (#537).
 - Storage `list_pipelines`, `list_models` and `list_runs` return ids that contain `.json` or `.pkl` unchanged, instead of cutting those letters out of the middle (#534).
@@ -304,7 +304,7 @@ package and the command stay `autoxgb`.
   exogenous columns receives missing, too-short or misnamed `exog_future` values,
   instead of silently forecasting with missing inputs.
 - TemporalMetrics.mase and rmsse reject a seasonal_period that is not an integer >= 1 and a training series no longer than it, instead of returning nan (#272).
-- `TemporalForecaster.predict` rejects a `steps` value that is not an integer >= 1 with a clear `ValueError`.
+- `TemporalForecaster.predict` rejects a `steps` value that is not an integer >= 1 with a clear `ValueError` (#536).
 - `NotificationService` uses the `timestamp` passed to `send_*` for the history record, the log entry and the log file's date, so replayed alerts are logged at their own time (#251).
 - `SeasonalityDetector.get_seasonal_periods` understands pandas 2.2+ frequency aliases (`h`, `min`, `ME`, `W-SUN`, `QE-DEC`, ...) instead of falling back to daily periods, and rejects an unknown alias (#258).
 - `TimeSeriesDecomposer` rejects a period that is not an integer >= 2, and
