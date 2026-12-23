@@ -1,6 +1,7 @@
 """Tests for NotificationService."""
 
 import smtplib
+from copy import deepcopy
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -147,3 +148,16 @@ def test_custom_alert_defaults_to_info(tmp_path):
     notifier = _file_notifier(tmp_path)
     assert notifier.send_custom_alert("Subject", "Message") == {"file": True}
     assert notifier.notification_history[-1]["severity"] == "info"
+
+
+def test_default_file_channel_does_not_change_callers_config(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    config = {"slack": {"webhook_url": "https://example.com/hook"}}
+    before = deepcopy(config)
+
+    service = NotificationService(enabled_channels=["file"], config=config, use_narrative=False)
+
+    assert service.send_custom_alert("subject", "message") == {"file": True}
+    assert config == before
+    (log,) = (tmp_path / "logs").iterdir()
+    assert "subject" in log.read_text()

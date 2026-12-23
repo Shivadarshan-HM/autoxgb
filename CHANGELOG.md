@@ -188,6 +188,8 @@ package and the command stay `autoxgb`.
 
 ### Fixed
 - Reject unsupported severity values in `NotificationService.send_custom_alert` with a clear `ValueError` (#536).
+- `NotificationService` no longer adds a default `file` entry to the config dict passed in by the
+  caller (#535).
 - `Config.from_file` raises a clear `ValueError` when the file does not hold a mapping of settings,
   instead of a `TypeError` about `**`. Empty YAML and JSON `null` both load default settings (#537).
 - Storage `list_pipelines`, `list_models` and `list_runs` return ids that contain `.json` or `.pkl` unchanged, instead of cutting those letters out of the middle (#534).
